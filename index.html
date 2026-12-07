@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>CyberShield | Link Intelligence</title>
+<style>
+:root{--bg:#080d1c;--panel:#111a30;--panel2:#151f39;--line:#283653;--text:#edf3ff;--muted:#9aa9c4;--cyan:#65e6ff;--blue:#7894ff;--green:#49d69b;--amber:#ffc66d;--red:#ff718c}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,Arial;background:radial-gradient(900px 500px at 10% -10%,#203d70 0,transparent 65%),radial-gradient(700px 500px at 100% 15%,#33265d 0,transparent 65%),linear-gradient(145deg,#080d1c,#0b1427 55%,#10172c);min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:24px 22px 55px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:850;letter-spacing:.2px}.mark{height:42px;width:42px;border-radius:14px;background:linear-gradient(145deg,#65e6ff,#7586ff);display:grid;place-items:center;color:#081225;font-size:23px;box-shadow:0 10px 35px #5fafff44}.pill{font-size:11px;color:#aeefff;border:1px solid #3d6681;background:#12283c;border-radius:50px;padding:7px 12px;letter-spacing:1px}
+.hero{text-align:center;max-width:800px;margin:0 auto 30px}.kicker{font-size:11px;letter-spacing:2.5px;color:var(--cyan);font-weight:850}.hero h1{font-size:clamp(34px,5.5vw,58px);letter-spacing:-2px;line-height:1.06;margin:12px 0}.hero h1 span{background:linear-gradient(90deg,#65e6ff,#a6a1ff);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:16px;max-width:680px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:800px;margin:24px auto 0}.stat{background:#111c31b8;border:1px solid #2a3b5c;border-radius:14px;padding:12px}.stat b{display:block;font-size:16px}.stat span{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.7fr);gap:18px;align-items:start}.card{background:linear-gradient(155deg,#141f37ed,#0e192ced);border:1px solid #2b3a59;border-radius:20px;padding:22px;box-shadow:0 20px 65px #0004}.card h2{font-size:18px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px;margin:0 0 18px}
+.label{font-size:12px;color:#c4d1e7;font-weight:750;display:block;margin:12px 0 7px}.tabs{display:flex;gap:8px;margin:16px 0 12px}.tab,.btn{border:1px solid #304261;border-radius:11px;padding:10px 14px;background:#101b30;color:#b8c8e2;font-weight:750;cursor:pointer}.tab.active{background:linear-gradient(100deg,#65e6ff,#8ea3ff);color:#081426;border-color:transparent}
+input,textarea{width:100%;border:1px solid #344767;background:#091326;color:var(--text);border-radius:12px;padding:14px;font:14px/1.5 inherit;outline:none}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #65e6ff20}textarea{min-height:110px;resize:vertical}.btn.primary{background:linear-gradient(100deg,#65e6ff,#8295ff);border:0;color:#071326;padding:12px 19px}.btn.secondary{background:#192641}.btn:hover{filter:brightness(1.1)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.helper{font-size:11px;color:#8fa2bf;margin-top:11px}
+.results{display:none;margin-top:20px}.results.show{display:block}.verdict{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px;border:1px solid var(--line);background:#0b1629;border-radius:14px}.verdict strong{font-size:19px}.score{text-align:right;color:var(--muted);font-size:12px}.score b{font-size:21px;color:var(--text)}.meter{height:8px;border-radius:20px;background:#263550;margin:12px 0 17px;overflow:hidden}.meter i{height:100%;display:block;width:0;background:var(--green);transition:width .3s}
+.section{font-size:13px;font-weight:850;margin:20px 0 9px;color:#dce9ff}.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.info{border:1px solid #2b3a58;background:#0b172a;border-radius:12px;padding:11px;min-width:0}.info small{display:block;color:#8fa2bf;font-size:10px;text-transform:uppercase;letter-spacing:.8px}.info b{display:block;font-size:12px;overflow-wrap:anywhere;margin-top:4px}.finding{border:1px solid #2b3a58;background:#0b172a;border-radius:12px;padding:12px;margin:8px 0}.finding b{font-size:13px;display:block}.finding p{font-size:12px;color:#a8b7ce;margin:4px 0 0}.urlbox{font-size:12px;overflow-wrap:anywhere;color:#b8d9f2;background:#091326;border:1px solid #263955;border-radius:10px;padding:11px}
+.side-stack{display:grid;gap:14px}.feature{display:flex;gap:11px;margin:14px 0}.ico{width:34px;height:34px;flex:none;display:grid;place-items:center;background:#1b2b49;border:1px solid #30486c;border-radius:11px;color:var(--cyan)}.feature b{font-size:13px;display:block}.feature span{font-size:11px;color:var(--muted);display:block}.tips{padding-left:18px;margin:8px 0;color:#b2c0d6;font-size:12px}.tips li{margin:7px 0}.warning{border:1px solid #66552f;background:#292415;color:#f5d99a;border-radius:12px;padding:12px;font-size:11px;margin-top:14px}
+.history-item{padding:9px 0;border-bottom:1px solid #283653;font-size:11px;color:#afc0d8;overflow-wrap:anywhere}.history-item:last-child{border:0}.clear-history{font-size:11px;color:#8ddff4;cursor:pointer;background:none;border:0;padding:0}
+footer{text-align:center;color:#70829f;font-size:11px;margin-top:35px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.top{margin-bottom:35px}.wrap{padding:18px 13px 40px}.card{padding:17px}}@media(max-width:430px){.stats{gap:6px}.stat{padding:9px 5px}.stat b{font-size:13px}.stat span{font-size:9px}.info-grid{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="mark">⌑</div>CyberShield</div><div class="pill">LINK INTELLIGENCE • STUDENT EDITION</div></header>
+<section class="hero"><div class="kicker">PAUSE · ANALYSE · PROTECT</div><h1>Know what’s behind <span>the link.</span></h1><p>Understand where a URL points, what its address suggests it may do, and which warning signs deserve your attention.</p>
+<div class="stats"><div class="stat"><b>URL breakdown</b><span>Domain · path · parameters</span></div><div class="stat"><b>Threat signals</b><span>Phishing pattern checks</span></div><div class="stat"><b>Clear verdict</b><span>Risk level + explanation</span></div></div></section>
+<div class="layout">
+<main class="card"><h2>Link & message analyser</h2><p class="muted">Paste a URL or a complete message. The demo analyses visible URL structure and text locally in your browser.</p>
+<div class="tabs"><button class="tab active" id="urlTab">🔗 URL analysis</button><button class="tab" id="msgTab">✉ Message analysis</button></div>
+<div id="urlPane"><label class="label" for="urlInput">URL to inspect</label><input id="urlInput" placeholder="https://example.com/login?source=message" autocomplete="off"></div>
+<div id="msgPane" hidden><label class="label" for="msgInput">Suspicious message</label><textarea id="msgInput" placeholder="Paste SMS, WhatsApp, email or social media message…"></textarea></div>
+<div class="actions"><button class="btn primary" id="analyse">⌕ Analyse link</button><button class="btn secondary" id="demo">Try demo link</button><button class="btn secondary" id="clear">Clear</button></div>
+<div class="helper">Privacy: this prototype does not upload the pasted text or visit the target URL.</div>
+<section class="results" id="results" aria-live="polite">
+<div class="verdict"><div><small style="color:#93a7c5">SECURITY VERDICT</small><br><strong id="verdict">ANALYSIS</strong></div><div class="score">Risk score<br><b id="score">0/100</b></div></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="section">What this link appears to be</div><div class="info-grid" id="details"></div>
+<div class="section">What could happen / likely purpose</div><div class="finding"><b id="purposeTitle">Purpose estimate</b><p id="purposeText"></p></div>
+<div class="section">Risk signals detected</div><div id="signals"></div>
+<div class="section">Extracted URL</div><div id="extracted"></div>
+<div class="section">Recommended action</div><div class="finding"><b id="actionTitle">Safety recommendation</b><p id="actionText"></p></div>
+</section>
+</main>
+<aside class="side-stack">
+<section class="card"><h2>Analysis modules</h2><p class="muted">What the prototype checks</p>
+<div class="feature"><div class="ico">⌁</div><div><b>URL anatomy</b><span>Protocol, host, domain, path, query parameters and fragments.</span></div></div>
+<div class="feature"><div class="ico">⚑</div><div><b>Phishing clues</b><span>Urgency, credential requests, prizes, KYC and account threats.</span></div></div>
+<div class="feature"><div class="ico">◎</div><div><b>Domain tricks</b><span>IP hosts, lookalike brand words, punycode, shorteners and @ tricks.</span></div></div>
+<div class="feature"><div class="ico">⌘</div><div><b>Readable report</b><span>Verdict, likely purpose, possible impact and next steps.</span></div></div></section>
+<section class="card"><h2>Student safety checklist</h2><ul class="tips"><li>Never share OTP, UPI PIN, password or recovery code.</li><li>Open banking and college portals using their official app or typed address.</li><li>Check the exact domain, not just the logo or page design.</li><li>Do not download unknown APKs or files from message links.</li><li>If money or credentials are at risk in India, report promptly at cybercrime.gov.in or call 1930.</li></ul></section>
+<section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Recent scans</h2><button class="clear-history" id="clearHistory">Clear history</button></div><div id="history"><p class="muted" style="margin:10px 0 0">Your recent scans will appear here in this browser session.</p></div></section>
+</aside></div>
+<footer>CyberShield Student Prototype · Heuristic analysis only · No link is guaranteed safe by this demo</footer></div>
+<script>
+const $=id=>document.getElementById(id);let mode='url',history=[];
+function setMode(m){mode=m;$('urlTab').classList.toggle('active',m==='url');$('msgTab').classList.toggle('active',m==='msg');$('urlPane').hidden=m!=='url';$('msgPane').hidden=m!=='msg';$('results').classList.remove('show')}
+$('urlTab').onclick=()=>setMode('url');$('msgTab').onclick=()=>setMode('msg');
+$('demo').onclick=()=>{setMode('url');$('urlInput').value='http://secure-sbi-kyc.example.com/verify-account?ref=whatsapp';run()};
+$('clear').onclick=()=>{$('urlInput').value='';$('msgInput').value='';$('results').classList.remove('show')};
+$('clearHistory').onclick=()=>{history=[];renderHistory()};
+function findUrls(t){return [...new Set((t.match(/(?:https?:\/\/|www\.)[^\s<>"'`]+|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>"'`]*)?/gi)||[]).map(x=>x.replace(/[),.!?;]+$/,'')))].slice(0,8)}
+function analyse(raw,messageText=''){
+ let s=0,signals=[];const flag=(n,title,why)=>{s+=n;signals.push({title,why})};
+ let candidate=raw.trim();if(!candidate)return {score:0,signals:[{title:'No URL supplied',why:'Paste a URL to start analysis.'}],url:'',purpose:'Unknown',host:'—',path:'—',protocol:'—',params:'—',domain:'—',impact:'No assessment available.'};
+ let normalized=/^www\./i.test(candidate)?'https://'+candidate:candidate;
+ if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(normalized))normalized='https://'+normalized;
+ let u;try{u=new URL(normalized)}catch(e){return {score:18,signals:[{title:'Invalid or incomplete URL',why:'The address could not be parsed reliably. It may be incomplete or malformed.'}],url:candidate,purpose:'Unknown destination',host:'Unparsed',path:'Unparsed',protocol:'Unknown',params:'Not available',domain:'Unknown',impact:'Do not open a malformed or unexpected link.'}}
+ let host=u.hostname.toLowerCase(),path=u.pathname||'/',all=(host+path+' '+u.search).toLowerCase();
+ if(u.protocol!=='https:')flag(12,'No HTTPS encryption','The URL uses '+u.protocol+' rather than HTTPS. This does not prove fraud, but data may not be protected in transit.');
+ if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host))flag(25,'Raw IP address as host','A website is addressed by a numeric IP instead of a normal domain. Treat unexpected links like this cautiously.');
+ if(host.includes('xn--'))flag(22,'Punycode / internationalised hostname','Special encoded characters can sometimes make a domain resemble a trusted brand.');
+ if(u.username||u.password||candidate.includes('@'))flag(25,'@ symbol or embedded login information','The URL may disguise the real host or include credentials in the address.');
+ if(['bit.ly','tinyurl.com','t.co','goo.gl','is.gd','cutt.ly','rb.gy','ow.ly'].some(x=>host===x||host.endsWith('.'+x)))flag(15,'URL shortener','The visible address hides its final destination. The redirect target is not resolved by this offline demo.');
+ if(host.split('.').length>=5)flag(10,'Many subdomains','Several subdomains can make the actual registered domain difficult to notice.');
+ if(candidate.length>110)flag(8,'Unusually long URL','A long URL can contain complex redirects, tracking data or misleading text.');
+ if(u.port&&!['80','443'].includes(u.port))flag(10,'Non-standard port','The URL uses a less common web port.');
+ let words=['login','verify','update','secure','account','password','wallet','bank','payment','gift','claim','prize','reward','otp','kyc','suspended','unlock'];
+ let hits=words.filter(w=>all.includes(w));if(hits.length>=2)flag(17,'Sensitive account / payment wording','Terms found: '+hits.slice(0,6).join(', ')+'. Scammers may use these words to prompt urgent action.');else if(hits.length===1)flag(7,'Account-related wording','The URL contains “'+hits[0]+'”. Context matters; this alone does not mean it is malicious.');
+ let brands=['google','microsoft','apple','amazon','paypal','instagram','facebook','netflix','sbi','hdfc','icici'];
+ let suspiciousBrand=brands.find(b=>host.includes(b)&&host!==b+'.com'&&host!==b+'.in'&&host!==b+'.co.in'&&host!==b+'.org'&&host!==b+'.net');
+ if(suspiciousBrand)flag(20,'Brand-like word in a different domain','“'+suspiciousBrand+'” appears in the hostname, but the host is not the obvious official domain. Verify independently.');
+ if(messageText){let urgent=/urgent|immediately|blocked|suspend|expires|within \d+|act now|last chance/i.test(messageText);let credential=/otp|password|pin|cvv|card number|verify your account|kyc/i.test(messageText);let reward=/winner|won|prize|free gift|claim now|cashback/i.test(messageText);if(urgent)flag(10,'Urgent or threatening message','The message pressures the reader to act quickly, a common social-engineering tactic.');if(credential)flag(12,'Credential or identity request','The message refers to sensitive account details or identity verification. Never share OTPs or PINs.');if(reward)flag(8,'Prize or reward lure','Unexpected rewards are commonly used to attract clicks. Verify through the official organisation.')}
+ if(!signals.length)signals.push({title:'No common warning signs found',why:'The patterns checked here were not detected. This does not verify the website or prove it is safe.'});
+ let purpose='General website or web page';if(/login|signin|verify|account|kyc|password/.test(all))purpose='Likely account sign-in or identity-verification page';else if(/pay|checkout|payment|wallet|bank/.test(all))purpose='Likely payment, banking or wallet-related page';else if(/download|apk|file|install/.test(all))purpose='Likely file download or software installation page';else if(/track|order|shipment|parcel/.test(all))purpose='Likely parcel or order-tracking page';else if(/promo|gift|claim|prize|reward/.test(all))purpose='Likely promotion, reward or prize-claim page';else if(/video|watch|stream/.test(all))purpose='Likely media or video page';
+ let impact='Could display information or content. The actual page behaviour cannot be confirmed without safely fetching and inspecting the destination.';if(/login|signin|verify|account|kyc|password/.test(all))impact='If fraudulent, it could imitate a sign-in page and attempt to steal passwords, OTPs or personal information.';else if(/pay|checkout|payment|wallet|bank/.test(all))impact='If fraudulent, it could attempt to collect payment details, UPI credentials or banking information.';else if(/download|apk|file|install/.test(all))impact='An untrusted download could install unwanted or malicious software, or request excessive permissions.';else if(/promo|gift|claim|prize|reward/.test(all))impact='It may collect personal details, prompt payment for a fake reward, or redirect to advertising/scam pages.';
+ return {score:Math.min(100,s),signals,url:candidate,host,path,protocol:u.protocol,params:u.search?u.search.slice(1):'None',domain:host.split('.').slice(-2).join('.'),purpose,impact};
+}
+function run(){let msg=mode==='msg'?$('msgInput').value:'';let urls=mode==='url'?[$('urlInput').value.trim()].filter(Boolean):findUrls(msg);if(!urls.length){$('urlInput').focus();$('results').classList.add('show');$('verdict').textContent='NO URL FOUND';$('score').textContent='—';$('meter').style.width='0';$('details').innerHTML='';$('purposeTitle').textContent='No link detected';$('purposeText').textContent='Paste a web address or a message containing a URL.';$('signals').innerHTML='';$('extracted').textContent='No URL found';$('actionTitle').textContent='Next step';$('actionText').textContent='Try pasting the complete message or enter the link directly.';return}
+ let reports=urls.map(x=>analyse(x,msg));let r=reports.sort((a,b)=>b.score-a.score)[0];let verdict=r.score>=45?'HIGH RISK':r.score>=20?'SUSPICIOUS':'NO COMMON RED FLAGS';let color=r.score>=45?'var(--red)':r.score>=20?'var(--amber)':'var(--green)';
+ $('results').classList.add('show');$('verdict').textContent=verdict;$('verdict').style.color=color;$('score').textContent=r.score+'/100';$('meter').style.width=r.score+'%';$('meter').style.background=color;
+ let entries=[['Host',r.host],['Registered-domain estimate',r.domain],['Protocol',r.protocol],['Path',r.path],['Query parameters',r.params],['URL count in message',String(urls.length)]];
+ $('details').innerHTML='';entries.forEach(([k,v])=>{let d=document.createElement('div');d.className='info';let sm=document.createElement('small');sm.textContent=k;let b=document.createElement('b');b.textContent=v;d.append(sm,b);$('details').append(d)});
+ $('purposeTitle').textContent=r.purpose;$('purposeText').textContent=r.impact;
+ $('signals').innerHTML='';r.signals.forEach(x=>{let d=document.createElement('div');d.className='finding';let b=document.createElement('b');b.textContent='⚠ '+x.title;let p=document.createElement('p');p.textContent=x.why;d.append(b,p);$('signals').append(d)});
+ $('extracted').innerHTML='';urls.forEach(x=>{let d=document.createElement('div');d.className='urlbox';d.textContent=x;$('extracted').append(d)});
+ $('actionTitle').textContent=r.score>=45?'Do not open this link':r.score>=20?'Verify before opening':'Continue to be cautious';
+ $('actionText').textContent=r.score>=45?'Avoid opening it or entering information. If it claims to be from a bank, college or service, open that organisation’s official app or type its known website address yourself.':r.score>=20?'Do not enter passwords, OTPs or payment details. Confirm the sender and destination through an independent official channel.':'No obvious heuristic warning was found, but this is not a safety certificate. Use the official website/app for sensitive tasks.';
+ history.unshift({url:urls[0],verdict,score:r.score});history=history.slice(0,5);renderHistory();
+}
+function renderHistory(){let el=$('history');el.innerHTML='';if(!history.length){el.textContent='No scans in this browser session yet.';el.className='muted';return}el.className='';history.forEach(h=>{let d=document.createElement('div');d.className='history-item';d.textContent=h.verdict+' · '+h.score+'/100 · '+h.url;el.append(d)})}
+$('analyse').onclick=run;$('urlInput').addEventListener('keydown',e=>{if(e.key==='Enter')run()});$('msgInput').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')run()});
+</script></body></html>
